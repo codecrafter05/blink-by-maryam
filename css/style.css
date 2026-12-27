@@ -38,9 +38,6 @@ main {
   margin: 0 auto;
   padding: 0 var(--gut) 56px;
 }
-body.has-bar main {
-  padding-bottom: 132px;
-}
 h1,
 h2,
 h3,
@@ -545,6 +542,9 @@ header .bag {
   gap: 20px;
   padding-top: 40px;
 }
+.empty[hidden] {
+  display: none;
+}
 .empty div {
   width: min(100%, 340px);
   height: 170px;
@@ -774,14 +774,10 @@ footer svg {
 footer p {
   max-width: 56ch;
 }
-body.has-bar footer {
-  padding-bottom: 124px;
-}
+/* Sticks to the bottom while scrolling, then rests above the footer */
 #bar {
-  position: fixed;
+  position: sticky;
   z-index: 6;
-  left: 0;
-  right: 0;
   bottom: 0;
   background: var(--paper);
   border-top: 1px solid var(--line);
@@ -814,10 +810,10 @@ body.has-bar footer {
   padding: 0 24px;
 }
 #toast {
-  position: fixed;
-  z-index: 7;
+  position: absolute;
   left: 50%;
-  bottom: 104px;
+  bottom: calc(100% + 12px);
+  pointer-events: none;
   translate: -50% 0;
   background: var(--ink);
   color: var(--paper);
